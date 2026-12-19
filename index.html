@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<title>BELLY Engineering | Wi-Fi Signal Analyzer</title>
+<style>
+:root{--bg:#07111f;--panel:#101e30;--panel2:#14263b;--line:#263d56;--text:#e7f0fb;--muted:#91a5bb;--blue:#38bdf8;--cyan:#22d3ee;--purple:#a78bfa;--green:#34d399;--orange:#fb923c;--red:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#15314b 0,transparent 35%),var(--bg);color:var(--text);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:22px 18px 16px;border-bottom:1px solid var(--line);background:#081525eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.brand{font-size:11px;letter-spacing:2px;color:var(--cyan);font-weight:800}.headrow{display:flex;justify-content:space-between;align-items:center;gap:10px}.headrow h1{font-size:20px;margin:7px 0 3px}.sub{color:var(--muted);font-size:11px}.status{border:1px solid #1d705e;color:var(--green);border-radius:30px;padding:6px 9px;font-size:10px;white-space:nowrap}
+main{max-width:1100px;margin:auto;padding:14px 13px 40px}.tabs{display:flex;gap:7px;overflow:auto;padding:3px 0 13px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 13px;border-radius:10px;white-space:nowrap;font-weight:700}.tab.active{background:#123653;border-color:#2588b5;color:#e7f8ff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:linear-gradient(145deg,var(--panel),#0d1a2a);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:11px;min-width:0}.card h2{font-size:13px;margin:0 0 12px;color:#d8e8f8}.metric{font-size:25px;font-weight:800;letter-spacing:-1px}.metric small{font-size:11px;color:var(--muted);font-weight:500;letter-spacing:0}.muted{color:var(--muted)}.tiny{font-size:10px;color:var(--muted);line-height:1.5}.band{font-size:11px;font-weight:800;border-radius:6px;padding:4px 7px;display:inline-block}.b24{color:var(--blue);background:#0b3550}.b5{color:var(--purple);background:#30234d}
+label{display:block;color:#a9bdd2;font-size:11px;margin:10px 0 5px}input,select{width:100%;background:#081625;border:1px solid #2a425c;color:var(--text);padding:11px;border-radius:8px;font:inherit;min-width:0}input:focus,select:focus{outline:1px solid var(--blue);border-color:var(--blue)}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}button{cursor:pointer;font:inherit}.btn{border:1px solid #2d5876;background:#123653;color:#e7f7ff;border-radius:9px;padding:10px 13px;font-weight:700}.btn.primary{background:#087eae;border-color:#1398c9}.btn.ghost{background:#0b1928;border-color:var(--line);color:#b8c9da}.btn.danger{background:#3a1d2b;border-color:#713047;color:#fecdd3}.btn:active{transform:scale(.98)}
+.chartwrap{height:245px;position:relative;background:#081625;border:1px solid #1e344a;border-radius:10px;overflow:hidden}.chartwrap canvas{width:100%;height:100%;display:block}.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:9px;font-size:10px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:510px;font-size:11px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #20354a}th{color:#8fa7be;font-weight:700}td{color:#d6e3f0}.good{color:var(--green)}.warn{color:var(--orange)}.bad{color:var(--red)}
+.notice{border:1px solid #71552c;background:#2a2114;color:#fbd38d;padding:11px;border-radius:10px;font-size:11px;line-height:1.6;margin:10px 0}.info{border:1px solid #245273;background:#0b263b;color:#bceaff;padding:11px;border-radius:10px;font-size:11px;line-height:1.6;margin:10px 0}
+.section{display:none}.section.active{display:block}.bar{height:7px;background:#24384c;border-radius:10px;overflow:hidden;margin-top:7px}.bar span{display:block;height:100%;border-radius:10px}.pill{display:inline-block;padding:4px 7px;border-radius:6px;background:#1a2b3d;color:#b8cee2;font-size:10px}.footer{text-align:center;color:#637c95;font-size:10px;padding:22px 0}.apitem{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid #20354a;padding:9px 0}.apitem:last-child{border:0}
+@media(min-width:700px){main{padding-top:22px}.grid.four{grid-template-columns:repeat(4,1fr)}.chartwrap{height:320px}.card{padding:17px}}
+</style>
+</head>
+<body>
+<header><div class="headrow"><div><div class="brand">BELLY ENGINEERING / NETWORK TOOLS</div><h1>Wi-Fi Signal Analyzer</h1><div class="sub">2.4 GHz & 5 GHz · CHANNEL SPECTRUM · ROUTER ANALYSIS</div></div><div class="status">● SYSTEM READY</div></div></header>
+<main>
+<nav class="tabs">
+<button class="tab active" data-tab="dashboard">ภาพรวม</button>
+<button class="tab" data-tab="spectrum">Spectrum</button>
+<button class="tab" data-tab="routers">Router / Channel</button>
+<button class="tab" data-tab="live">Live Monitor</button>
+</nav>
+<section id="dashboard" class="section active">
+<div class="grid four">
+<div class="card"><div class="band b24">2.4 GHz BAND</div><div class="metric" id="count24">0 <small>AP</small></div><div class="tiny">จำนวน Router จำลองในย่าน 2.4 GHz</div></div>
+<div class="card"><div class="band b5">5 GHz BAND</div><div class="metric" id="count5">0 <small>AP</small></div><div class="tiny">จำนวน Router จำลองในย่าน 5 GHz</div></div>
+<div class="card"><div class="muted tiny">CHANNEL ที่แนะนำ · 2.4G</div><div class="metric" id="best24">—</div><div class="tiny" id="best24note">กำลังประเมิน</div></div>
+<div class="card"><div class="muted tiny">CHANNEL ที่แนะนำ · 5G</div><div class="metric" id="best5">—</div><div class="tiny" id="best5note">กำลังประเมิน</div></div>
+</div>
+<div class="card"><h2>ภาพรวมการกระจายสัญญาณ</h2><div class="chartwrap"><canvas id="dashChart"></canvas></div><div class="legend"><span><i class="dot" style="background:#38bdf8"></i>2.4 GHz</span><span><i class="dot" style="background:#a78bfa"></i>5 GHz</span></div></div>
+<div class="card"><h2>คำแนะนำทางวิศวกรรมเครือข่าย</h2><div id="recommendations" class="tiny"></div></div>
+</section>
+<section id="spectrum" class="section">
+<div class="card"><h2>2.4 GHz · Channel Spectrum</h2><div class="tiny">แสดงความกว้างช่องสัญญาณโดยประมาณและระดับสัญญาณของ Router จำลอง</div><div class="chartwrap"><canvas id="chart24"></canvas></div><div class="legend"><span><i class="dot" style="background:#38bdf8"></i>Router 2.4 GHz</span></div></div>
+<div class="card"><h2>5 GHz · Channel Spectrum</h2><div class="tiny">แสดงกลุ่มช่อง 5 GHz ที่พบบ่อย ทั้งนี้ช่องที่ใช้ได้ขึ้นกับประเทศและรุ่น Router</div><div class="chartwrap"><canvas id="chart5"></canvas></div><div class="legend"><span><i class="dot" style="background:#a78bfa"></i>Router 5 GHz</span></div></div>
+<div class="notice">กราฟเป็นการจำลองตามข้อมูลที่กรอก ไม่ใช่ผล RF scan จากเสาอากาศ iPhone</div>
+</section>
+<section id="routers" class="section">
+<div class="card"><h2>เพิ่ม Router / Access Point</h2>
+<div class="row"><div><label>ชื่อ Router / SSID</label><input id="ssid" value="My Router" maxlength="32"></div><div><label>ย่านความถี่</label><select id="band"><option value="2.4">2.4 GHz</option><option value="5">5 GHz</option></select></div></div>
+<div class="row"><div><label>Channel</label><select id="channel"></select></div><div><label>RSSI (dBm)</label><input id="rssi" type="number" min="-100" max="-20" value="-55"></div></div>
+<div class="row"><div><label>Bandwidth</label><select id="width"><option>20</option><option>40</option><option>80</option><option>160</option></select></div><div><label>สี / กลุ่ม</label><select id="kind"><option value="normal">Router ทั่วไป</option><option value="priority">Router หลัก</option></select></div></div>
+<div class="btns"><button class="btn primary" id="add">+ เพิ่ม Router</button><button class="btn ghost" id="sample">โหลดชุดข้อมูลตัวอย่าง</button></div>
+</div>
+<div class="card"><h2>รายการ Router ที่บันทึกไว้</h2><div id="apList"></div><div class="btns"><button class="btn ghost" id="export">Export CSV</button><button class="btn danger" id="clear">ล้างข้อมูล</button></div></div>
+<div class="card"><h2>Channel reference</h2><div class="tablewrap"><table><thead><tr><th>Band</th><th>Channel</th><th>Center frequency</th><th>ข้อสังเกต</th></tr></thead><tbody id="channelTable"></tbody></table></div><div class="tiny">5 GHz: ช่อง DFS อาจต้องผ่านการตรวจจับเรดาร์ และบางช่องอาจไม่เปิดให้ใช้ตามข้อกำหนดประเทศ/อุปกรณ์</div></div>
+</section>
+<section id="live" class="section">
+<div class="card"><h2>iPhone Network Status</h2><div class="info">หน้านี้ตรวจได้เฉพาะข้อมูลเครือข่ายบางส่วนที่ Safari เปิดเผยให้เว็บ เช่นชนิดการเชื่อมต่อหรือสถานะออนไลน์ โดยปกติจะไม่เปิดเผยชื่อ Wi-Fi, RSSI หรือ Channel</div>
+<div class="grid"><div><div class="tiny">สถานะอินเทอร์เน็ต</div><div class="metric" id="online">—</div></div><div><div class="tiny">ชนิดการเชื่อมต่อ</div><div class="metric" id="nettype">—</div></div></div>
+<div class="tiny" id="liveDetail" style="margin-top:10px">กำลังอ่านข้อมูลที่เบราว์เซอร์อนุญาต…</div>
+<div class="btns"><button class="btn primary" id="refreshLive">Refresh status</button></div></div>
+<div class="card"><h2>บันทึกค่าจากหน้า Router Admin</h2><div class="tiny">เปิดหน้าแอดมิน Router ของคุณ แล้วนำค่าที่แสดงมากรอกเพื่อวิเคราะห์ Channel ในโปรแกรมนี้</div>
+<div class="row"><div><label>SSID</label><input id="liveSsid" placeholder="ชื่อ Wi-Fi"></div><div><label>Band</label><select id="liveBand"><option value="2.4">2.4 GHz</option><option value="5">5 GHz</option></select></div></div>
+<div class="row"><div><label>Channel</label><select id="liveChannel"></select></div><div><label>RSSI (dBm) ถ้ามี</label><input id="liveRssi" type="number" placeholder="-60"></div></div>
+<div class="row"><div><label>Bandwidth</label><select id="liveWidth"><option>20</option><option>40</option><option>80</option><option>160</option></select></div><div><label>หมายเหตุ</label><input id="liveNote" placeholder="เช่น Router ชั้น 2"></div></div>
+<div class="btns"><button class="btn primary" id="saveLive">บันทึกค่าที่อ่านจาก Router</button></div></div>
+<div class="notice">การตรวจ Channel จริงจาก iPhone ต้องใช้หน้า Router Admin หรือแอป/อุปกรณ์วิเคราะห์ Wi-Fi ที่ได้รับสิทธิ์ระบบที่เหมาะสม โปรแกรม HTML นี้ไม่สามารถข้ามข้อจำกัดของ iOS ได้</div>
+</section>
+<div class="footer">BELLY ENGINEERING · WI-FI ANALYSIS WORKSTATION · LOCAL DATA ONLY</div>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const channels24=Array.from({length:13},(_,i)=>i+1);
+const channels5=[36,40,44,48,52,56,60,64,100,104,108,112,116,120,124,128,132,136,140,144,149,153,157,161,165];
+const freq24=c=>2407+c*5, freq5=c=>5000+c*5;
+let aps=[];
+const load=()=>{try{aps=JSON.parse(localStorage.getItem('bellyWifiAps')||'[]')}catch(e){aps=[]}};
+const save=()=>localStorage.setItem('bellyWifiAps',JSON.stringify(aps));
+const options=(band)=> (band==='2.4'?channels24:channels5).map(c=>`<option value="${c}">${c} · ${band==='2.4'?freq24(c):freq5(c)} MHz</option>`).join('');
+function updateChannelSelects(){ $('channel').innerHTML=options($('band').value);$('liveChannel').innerHTML=options($('liveBand').value); }
+$('band').addEventListener('change',updateChannelSelects);$('liveBand').addEventListener('change',updateChannelSelects);
+function seed(){aps=[
+{id:1,name:'BELLY_HOME',band:'2.4',channel:1,rssi:-48,width:20,kind:'priority'},
+{id:2,name:'Neighbor_2G',band:'2.4',channel:6,rssi:-67,width:20,kind:'normal'},
+{id:3,name:'Office_WiFi',band:'2.4',channel:11,rssi:-72,width:20,kind:'normal'},
+{id:4,name:'BELLY_5G',band:'5',channel:36,rssi:-51,width:80,kind:'priority'},
+{id:5,name:'Neighbor_5G',band:'5',channel:44,rssi:-69,width:80,kind:'normal'},
+{id:6,name:'AP_Floor2',band:'5',channel:149,rssi:-76,width:40,kind:'normal'}];save();render()}
+function score(band,ch){let score=0;aps.filter(a=>a.band===band).forEach(a=>{let delta=Math.abs(ch-a.channel);let reach=band==='2.4'?Math.max(2,Math.round(a.width/20)*2):Math.max(2,Math.round(a.width/20)*2);if(delta<=reach)score+=(100+a.rssi)*Math.max(0,(reach+1-delta)/(reach+1));});return score}
+function best(band){let cs=band==='2.4'?channels24:channels5;return cs.map(c=>({c,s:score(band,c)})).sort((a,b)=>a.s-b.s)[0]}
+function draw(canvasId,band){const canvas=$(canvasId);if(!canvas)return;const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(300,rect.width*dpr);canvas.height=Math.max(180,rect.height*dpr);const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);const w=canvas.width/dpr,h=canvas.height/dpr;ctx.clearRect(0,0,w,h);const left=34,right=12,top=16,bottom=28,pw=w-left-right,ph=h-top-bottom;ctx.font='10px sans-serif';ctx.fillStyle='#7890a8';ctx.strokeStyle='#20364b';ctx.lineWidth=1;
+for(let db=-30;db>=-90;db-=10){let y=top+((-30-db)/60)*ph;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke();ctx.fillText(db,left-29,y+3)}
+let cs=band==='2.4'?channels24:channels5;let min=band==='2.4'?1:36,max=band==='2.4'?13:165;let x=c=>left+(c-min)/(max-min)*pw;
+cs.forEach(c=>{let xx=x(c);ctx.fillStyle='#8095aa';ctx.fillText(c,xx-5,h-9);});
+aps.filter(a=>a.band===band).forEach((a,i)=>{let y=top+((-30-a.rssi)/60)*ph;let reach=band==='2.4'?Math.max(1,a.width/20):Math.max(1,a.width/20);let half=band==='2.4'?reach*0.8:reach*2;let x1=x(Math.max(min,a.channel-half)),x2=x(Math.min(max,a.channel+half));let color=band==='2.4'?'56,189,248':'167,139,250';ctx.beginPath();ctx.moveTo(x(a.channel),top+ph);ctx.quadraticCurveTo(x(a.channel),y-20,x(a.channel),y);ctx.lineTo(x(a.channel),top+ph);ctx.fillStyle=`rgba(${color},.12)`;ctx.fill();ctx.strokeStyle=`rgba(${color},.85)`;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x(a.channel),y);ctx.lineTo(x2,y);ctx.stroke();ctx.fillStyle=band==='2.4'?'#7dd3fc':'#c4b5fd';ctx.fillText(a.name.slice(0,12),Math.max(left,Math.min(w-75,x(a.channel)-24)),Math.max(11,y-6));ctx.beginPath();ctx.arc(x(a.channel),y,3,0,Math.PI*2);ctx.fill();});
+}
+function render(){let a24=aps.filter(a=>a.band==='2.4'),a5=aps.filter(a=>a.band==='5'),b24=best('2.4'),b5=best('5');$('count24').innerHTML=a24.length+' <small>AP</small>';$('count5').innerHTML=a5.length+' <small>AP</small>';$('best24').textContent=b24.c;$('best5').textContent=b5.c;$('best24note').textContent='คะแนนรบกวน '+b24.s.toFixed(1)+' · ลองใช้ 1 / 6 / 11';$('best5note').textContent='คะแนนรบกวน '+b5.s.toFixed(1)+' · ตรวจสอบ DFS/ประเทศ';
+$('apList').innerHTML=aps.length?aps.map(a=>`<div class="apitem"><div><b>${esc(a.name)}</b><div class="tiny">${a.band} GHz · CH ${a.channel} · ${a.width} MHz · ${a.rssi} dBm</div></div><button class="btn danger" style="padding:6px 9px" data-del="${a.id}">ลบ</button></div>`).join(''):'<div class="tiny">ยังไม่มี Router — เพิ่มข้อมูลหรือโหลดชุดตัวอย่าง</div>';
+$('apList').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{aps=aps.filter(a=>a.id!==+b.dataset.del);save();render()});
+$('recommendations').innerHTML=`<p>• 2.4 GHz: ควรเริ่มพิจารณา Channel 1, 6 หรือ 11 โดยใช้ 20 MHz เพื่อลดการทับซ้อน</p><p>• 5 GHz: เลือกกลุ่มช่องที่มีการใช้งานน้อยและอุปกรณ์รองรับ ตรวจสอบ DFS และข้อกำหนดท้องถิ่น</p><p>• RSSI ใกล้ 0 dBm มากกว่าแปลว่าสัญญาณแรงกว่า เช่น -45 dBm แรงกว่า -75 dBm</p><p>• คะแนน Channel เป็นแบบจำลองจาก Router ที่บันทึกไว้ ไม่ใช่การวัดสัญญาณ RF จริง</p>`;
+draw('dashChart','2.4');draw('chart24','2.4');draw('chart5','5');}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('add').onclick=()=>{let band=$('band').value,rssi=Number($('rssi').value);if(!Number.isFinite(rssi)||rssi< -100||rssi> -20){alert('กรอก RSSI ระหว่าง -100 ถึง -20 dBm');return}aps.push({id:Date.now(),name:$('ssid').value.trim()||'Router',band,channel:+$('channel').value,rssi,width:+$('width').value,kind:$('kind').value});save();render()};
+$('sample').onclick=seed;
+$('clear').onclick=()=>{if(confirm('ลบข้อมูล Router ที่บันทึกไว้ทั้งหมด?')){aps=[];save();render()}};
+$('export').onclick=()=>{let rows=[['SSID','Band GHz','Channel','RSSI dBm','Bandwidth MHz'],...aps.map(a=>[a.name,a.band,a.channel,a.rssi,a.width])];let csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');let blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BELLY_WiFi_Analyzer.csv';a.click();URL.revokeObjectURL(url)};
+function live(){let c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;$('online').textContent=navigator.onLine?'ONLINE':'OFFLINE';$('online').style.color=navigator.onLine?'#34d399':'#fb7185';$('nettype').textContent=c&&c.type?c.type.toUpperCase():'ไม่เปิดเผย';$('liveDetail').textContent=c?`ข้อมูลที่ browser เปิดเผย: effectiveType=${c.effectiveType||'N/A'}, downlink=${c.downlink??'N/A'} Mbps, saveData=${c.saveData??'N/A'}. ไม่ใช่ค่าความแรง Wi-Fi หรือ Channel`:'Safari ไม่เปิดเผยรายละเอียด Wi-Fi ผ่าน Network Information API บนอุปกรณ์นี้';}
+$('refreshLive').onclick=live;$('saveLive').onclick=()=>{let band=$('liveBand').value,rssi=$('liveRssi').value===''?-70:Number($('liveRssi').value);if(rssi< -100||rssi> -20){alert('RSSI ต้องอยู่ระหว่าง -100 ถึง -20 dBm');return}aps.push({id:Date.now(),name:($('liveSsid').value.trim()||'Router (manual)')+($('liveNote').value?' · '+$('liveNote').value:''),band,channel:+$('liveChannel').value,rssi,width:+$('liveWidth').value,kind:'normal'});save();render();alert('บันทึกข้อมูล Router ที่กรอกแล้ว (Manual)')};
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===t.dataset.tab));setTimeout(render,40)});
+function channelTable(){let rows=[];channels24.forEach(c=>rows.push(`<tr><td>2.4 GHz</td><td>${c}</td><td>${freq24(c)} MHz</td><td>${[1,6,11].includes(c)?'ช่องที่นิยมใช้แบบไม่ทับซ้อนเมื่อใช้ 20 MHz':'มีโอกาสทับซ้อนกับช่องข้างเคียง'}</td></tr>`));channels5.forEach(c=>rows.push(`<tr><td>5 GHz</td><td>${c}</td><td>${freq5(c)} MHz</td><td>${c>=52&&c<=144?'DFS ในหลายภูมิภาค':'ตรวจสอบข้อกำหนดอุปกรณ์/ประเทศ'}</td></tr>`));$('channelTable').innerHTML=rows.join('')}
+window.addEventListener('resize',()=>{if(document.querySelector('.section.active'))render()});
+load();updateChannelSelects();channelTable();if(!aps.length)seed();else render();live();
+})();
+</script>
+</body>
+</html>
